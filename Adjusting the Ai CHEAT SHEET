@@ -1,0 +1,269 @@
+GT3[Ai]Enhanced - Kavster92
+INI TUNING CHEAT SHEET  (GT3AdaptiveAI.ini)
+==========================================================================================
+HOW TO EDIT
+  - Open GT3AdaptiveAI.ini (next to gt3pc.exe) in any text editor. Change one or two
+    values, save, start the game. Settings are read at game start; only the HUD overlay
+    keys (Overlay*, Meter*, PushGlow*) are re-read live while racing.
+  - Change one thing at a time and race at least 5-10 laps before judging it. Most systems
+    build up over laps (lap lock needs up to 10 laps).
+  - Every feature has an on/off switch: 1 = on, 0 = off.
+  - Keep a copy of the shipped ini. To undo a change, put the shipped value back rather
+    than deleting the line.
+  - "Ranges" below are suggested usable ranges. Values outside them work but are untested.
+  - % values are percent of pace (corner speed / throttle) unless stated.
+  - Check GT3AdaptiveAI.log after a race: every system logs what it did (hunt:, feed:,
+    lock:, tyres:, dive:, stewards:, pack:, tail:, anti-gloat:).
+
+TWO FILES, TWO JOBS
+  gt3pc.ini [Game]       the game's own options (course scale, tyre wear, grip, grid size)
+  GT3AdaptiveAI.ini      this mod: [AdaptiveAI] = the AI, [PerformancePoints] = PP + grids
+
+
+==========================================================================================
+QUICK FIXES - COMMON COMPLAINTS
+==========================================================================================
+
+"THE AI IS TOO STRONG" (overall, everywhere)
+  1. Difficulty            -1.5  -> -3 (noticeable)  -> -5 (easy)
+  2. AiMistakeScale         0.8  -> 1.0 - 1.5   (more AI errors)
+  3. HuntMaxPct              30  -> 15 - 20     (if it mostly bites when you lead)
+  4. [PerformancePoints] WindowAbove 5 -> 0     (no opponent quicker than your car)
+  5. GridFastestAtBack       1   -> 0           (game's own grid order)
+  Start with 1. If it's still too hard after 10 laps, add 2, then 3.
+
+"THE AI IS TOO WEAK / I WIN EASILY"
+  1. Difficulty            -1.5  -> 0  -> +2
+  2. AiMistakeScale         0.8  -> 0.5
+  3. Dive=1, Pressure=1, Hunt=1, AntiGloat=1 (check they are on)
+  4. ChaseMaxBoost           12  -> 15
+  5. [PerformancePoints] Window 15 -> 10 (closer field)
+
+"THE AI CATCHES ME TOO QUICKLY" (when I lead)
+  This is the hunt. While you lead, every car behind gets +HuntPct, rising toward HuntMaxPct.
+  HuntPct              17  -> 8 - 12
+  HuntPctPerSecond    0.6  -> 0.3
+  HuntMaxPct           30  -> 15 - 20
+  HuntPhysicsShare    1.0  -> 0.5   (less straight-line speed, more corner speed)
+  AntiGloatSeconds     20  -> 30 - 40    AntiGloatMetres 1000 -> 1500 - 2000
+  Hunt=0                         (turns the hunt off; anti-gloat also uses hunt max)
+
+"THE AI CATCHES ME TOO QUICKLY" (when I'm 2nd or lower / it's behind me in a train)
+  ChaseGainPerSecond  2.5  -> 1.0 - 1.5
+  ChaseMaxBoost        12  -> 6 - 8
+  PackGapSeconds      0.9  -> 1.5 - 2.0  (pack sits further back)
+  Pack=0                          (no train behind you at P1/P2)
+  TailMaxPct            6  -> 3   (back markers close up slower)
+
+"THE AI NEVER CATCHES ME / I'M ALONE"
+  HuntPct 17 -> 20, HuntMaxPct 30 -> 35, AntiGloatSeconds 20 -> 12, AntiGloatMetres 1000 -> 600,
+  PackRangeSeconds 20 -> 30, TailMaxPct 6 -> 8.
+
+"THE LEADER RUNS AWAY AND I CAN'T CATCH IT"
+  FeedRatePerLap       15  -> 20 - 25   (cars ahead give back more of the gap per lap)
+  LeaderRunawaySeconds  5  -> 3
+  LeaderFeedMin      0.25  -> 0.4 - 0.5 (fed even when you drive messy)
+  RhythmPaceBand        4  -> 5 - 6     (more forgiving pace judgement)
+  LapLock=1 (check on) - cars ahead are held to your consistent pace after ~10 laps.
+  Note: feed is scaled by YOUR rhythm. Offs, wall hits and hitting cars cut it hard.
+
+"I CAN'T GET MY PLACES BACK AFTER A PIT STOP"
+  FeedRatePerLap 15 -> 20, FeedMax 6 -> 8. Also see the pit section: if the AI isn't
+  pitting, you lose places it never gives back.
+
+"THE AI KEEPS HITTING ME / DIVE-BOMBS ARE TOO DIRTY"
+  NoRamZoneMetres      30  -> 40 - 50
+  NoRamClosingKmh       8  -> 5
+  NoRamLiftPct          4  -> 6
+  DiveRangeMetres      15  -> 8 - 10   (only dives from close behind)
+  DiveRiskyMinWidths  0.6  -> 0.8 - 0.9 (fewer two-wheels-off lunges)
+  StewardPenalty        8  -> 12   StewardPenaltySeconds 6 -> 10
+  PackGapSeconds      0.9  -> 1.5
+  Dive=0                          (no dive moves at all)
+
+"THE AI IS TOO PROCESSIONAL / NO OVERTAKES"
+  Dive=1, DiveRangeMetres 15 -> 20, DiveRiskyMinWidths 0.6 -> 0.5,
+  BattleBoost 2.5 -> 4, BattleHoldSeconds 3 -> 2, DirectorAttackBoost 3 -> 5,
+  FormWave 1.5 -> 2.5 (more AI-vs-AI reshuffling).
+
+"THE AI MAKES TOO MANY / TOO FEW MISTAKES"
+  AiMistakeScale       0.8  (0.3 - 1.5)  master scale for all AI errors
+  RaceMasterChance    0.12  (0.03 - 0.25) chance per car per lap
+  MistakeEcho            3  (0 - 4)  how much YOUR messy drive makes the field messy
+  WornMistakes           2  (0 - 3)  extra errors on worn tyres
+  PressureMistakeChance 0.5 (0.2 - 0.8) overcooked corners under pressure
+
+"THE AI BLOCKS TOO MUCH / TOO LITTLE"
+  BlockClosingKmh       12  (6 - 20)   blocks only while you close slower than this
+  BlockMaxOffset       1.8  (0.8 - 1.8) metres it may move across
+  PressureBlockClosingKmh 25 (12 - 30)
+  Blocking=0 / Pressure=0 to switch off.
+
+"AI CARS PUNISH ME TOO HARD WHEN I MAKE A MISTAKE"
+  PounceBoost 0.03 -> 0.01, PounceMaxCars 3 -> 1, Opportunism=0.
+  StewardVictimBoost 6 -> 3 (when YOU rear-end a car, its comeback boost).
+
+"A CAR HATES ME FOREVER / NEMESIS EVERY RACE"
+  NemesisThreshold 3.0 -> 4 - 5, GrudgeCarry 0.6 -> 0.3, or delete
+  GT3AdaptiveAI_grid.txt to reset all grudges and form. GridMemory=0 = no memory.
+
+"SHORT RACES (2-5 LAPS) FEEL UNWINNABLE / TOO EASY"
+  Lap lock and tyre strategy need longer races. For sprints:
+  WindowAbove 5 -> 0, GridFastestAtBack 1 -> 0, BehindFadeAtRaceFraction 0.6 -> 0.8,
+  Difficulty -1.5 -> -3. HuntPct 17 -> 10 if you lead early.
+
+
+==========================================================================================
+TYRES AND PIT STOPS
+==========================================================================================
+How it works: each AI driver has its own pit level on the tyre gauge (0 = new,
+127 = gone; yellow ~32, orange ~48-64, red above). WearMatch scales every AI car's wear to
+YOUR measured wear each lap (x a personal factor), so the AI stops about as often as you.
+
+"THE AI ISN'T PITTING (OR PITS TOO LATE)"
+  1. WearMatch=1 and TyreStrategy=1 (must be on - otherwise the game pits every AI car at
+     one race-wide grip level and it runs most of a race on one set)
+  2. PitLevelMin        50  -> 35 - 45    PitLevelMax 70 -> 55 - 60   (stops earlier)
+  3. StretchLevel       96  -> 80          (less stretching to the flag)
+  4. WearMatchSpread  0.15  -> 0.05        (AI wear closer to yours)
+  5. TyreCostPerBoostPct 0.06 -> 0.10     (boosted cars burn tyres faster)
+  Check the log "tyres:" lines: each car's plan, stops and pit level.
+
+"THE AI PITS TOO OFTEN"
+  PitLevelMin 50 -> 60, PitLevelMax 70 -> 85, StretchLevel 96 -> 105,
+  TyreCostPerBoostPct 0.06 -> 0.03, PushWear 1.35 -> 1.15.
+
+"THE AI NEVER SLOWS ON OLD TYRES"
+  TyreGripExponent 1.0 -> 1.3, WornPace 0.35 -> 0.5.
+
+"PIT STOPS COST TOO MUCH / TOO LITTLE IN THE AI'S STRATEGY"
+  PitLossSeconds 20 = what the AI thinks a stop costs. Set it to what a stop really costs
+  on that track (your pit lap minus a normal lap). Higher = AI saves tyres more, stops
+  less; lower = AI pushes more, stops more.
+
+Interaction with gt3pc.ini TireWearPlayer / TireWearEnemies
+  - Those % apply inside the game's own wear step. The mod's multipliers sit on top.
+  - With WearMatch=1 the AI is matched to YOUR wear, so TireWearEnemies has little effect
+    on the AI. Set WearMatch=0 if you want TireWearEnemies to control AI wear directly.
+  - TyreWearCompensation=-1 (auto) cancels the extra wear a tall CourseScaleY causes
+    (185 % -> x0.54). Keep it at -1.
+
+
+==========================================================================================
+"I'M RUNNING DEFAULT GRIP AND TYRE WEAR - WHAT CAN I EXPECT IN 20 LAPS?"
+==========================================================================================
+Reference (measured): CourseScaleY 185, TireWearPlayer 20, TireWearEnemies 70,
+SurfaceGripTA 1.10, mod defaults. Player wear ~2.6-3 % per lap; first stop around lap 19
+in a 40-lap race; ~18-20 s lost per stop. A 20-lap race: 0-1 stops.
+
+Stock game wear (TireWearPlayer / TireWearEnemies 100):
+  - Roughly 5x the reference wear rate (estimate, assuming the setting scales wear
+    linearly): ~13-15 % per lap, i.e. a stop every ~4 laps -> around 4 stops in 20 laps,
+    ~20 s each. Check your own rate in the log's "tyres:" lines after a few laps.
+  - The AI is wear-matched to you, so it stops about as often as you. Strategy matters a
+    lot: the push/save planner decides per lap, and each stop is a reshuffle.
+  - With CourseScaleY 100, no wear compensation is applied (x1.00); the result is about
+    the same as the reference, because compensation exists to undo the scale's extra wear.
+  - Set PitLossSeconds to your real stop loss so the AI's push/save choices are right.
+  - If 4 stops in 20 laps is too many: lower TireWearPlayer in gt3pc.ini (20-40 is the
+    tested area). The AI follows you through WearMatch.
+
+Default grip (SurfaceGripTA 1.00 instead of 1.10):
+  - Slower laps for everybody. The mod doesn't read lap times as absolute values, it races
+    against YOUR pace (lap lock, rhythm, feed), so balance stays the same.
+  - Expect more slides, more offs, more mistakes on both sides. If the AI looks too
+    clean in comparison: AiMistakeScale 0.8 -> 1.0.
+
+What you'll see over 20 laps with mod defaults:
+  laps 1-2   scrum, AI dives and contact; contacts on lap 1 count only a quarter
+  laps 2-10  lap lock learns your consistent pace; cars ahead blend to it
+  lap 10+    cars ahead fixed to your pace (+ feed if you drive clean)
+  any time   lead -> hunt; 20 s / 1 km lead -> anti-gloat; P1/P2 -> pack behind you
+
+
+==========================================================================================
+"THE PP MODEL ISN'T FAIR - HOW DO I ADJUST?"
+==========================================================================================
+The PP formula itself is fixed (power/weight, grip, downforce, drive layout, gearing).
+Some cars will be over- or under-rated for a particular track. You adjust the FIELD, not
+the formula. All in [PerformancePoints]:
+
+  Window             15  (5 - 40)   how far BELOW your PP opponents may be
+  WindowAbove         5  (0 - 20)   how far ABOVE your PP opponents may be
+  WindowMax          50  (20 - 100) how far the lower side may widen if too few cars fit
+  KeepEventTheme      1             1 = event rules first (car types, drivetrain etc.)
+  AllowTuning         1             1 = fit/remove real parts to bring opponents into range
+  KeepOriginalIfInWindow 1          1 = keep the race's own car if it already fits
+  [AdaptiveAI] GridFastestAtBack 1  1 = AI grid slowest at front, fastest at back
+
+Situations
+  "Opponents are always faster than me"       WindowAbove 5 -> 0
+  "Opponents are too slow / I walk away"       Window 15 -> 5 - 10, WindowAbove 5 -> 10
+  "Field too mixed, some cars hopeless"        Window 15 -> 10, WindowMax 50 -> 30
+  "Same few cars every race"                   KeepEventTheme 1 -> 0 (bigger pool)
+  "Opponents have odd tuning"                  AllowTuning 1 -> 0 (stock presets only;
+                                                fields may then be wider)
+  "My car is over-rated (I'm always slow)"      WindowAbove -> 0, Window -> 25
+  "My car is under-rated (I'm always fast)"     WindowAbove -> 10 - 15, Window -> 5
+  "I want a classic rolling start feel"        GridFastestAtBack 1 -> 0
+  The AI itself still adapts to your pace on top of PP, so a 10-20 PP mismatch is
+  usually absorbed; a bigger one is what these settings are for.
+
+Turn off: MatchEntries=0 (game's own fields, PP still shown), ShowInNames=0 (no PP in
+names), Enabled=0 (whole PP module off).
+
+
+==========================================================================================
+VISUALS, HUD, PERFORMANCE
+==========================================================================================
+"Kerbs look wrong / flicker / I want stock kerbs"
+  KerbPaint=0 (no paint), KerbTextures=0 (flat paint instead of track textures),
+  KerbProfile=1 (only on height-scaled courses) or 0 (off), KerbPaintLiftMetres 0.04
+  (0.02 - 0.06; raise if paint flickers).
+"Frame rate dropped"
+  KerbPaintDrawMetres 400 -> 150 - 250 (kerbs may appear later in the distance).
+  The log's "perf 10 s" lines show the kerb paint cost per frame.
+"Mirror"
+  MirrorZoom 0 = game, 1 = follows nearest car, 2 = fixed narrow (default).
+  MirrorFixedZoom 2.2 (1.8 wider - 2.6 narrower).
+"HUD clutter / HUD in the way"
+  HudIndicators 0 = distance + meter only, 1 = all lines. OverlayOffsetX/Y move it
+  (pixels; live while racing). Overlay=0 hides it.
+"Replays look different from the race"
+  The hunt uses physics speed. HuntPhysicsShare 1.0 -> 0 makes it corner-speed only.
+  Keep TimeScaleAssistMax=1.0.
+
+
+==========================================================================================
+KEY RANGES AT A GLANCE (shipped value / suggested range)
+==========================================================================================
+Overall      Difficulty -1.5 (-5..+3)   AiMistakeScale 0.8 (0.3..1.5)
+Chase        ChaseGainPerSecond 2.5 (0.5..4)   ChaseMaxBoost 12 (4..15)   ChaseCars 3 (1..5)
+             ChaseStraightShare 0 (0..0.3; >0 = visible straight-line speed)
+Hunt         HuntPct 17 (5..25)   HuntPctPerSecond 0.6 (0..1.2)   HuntMaxPct 30 (10..35)
+             HuntFadeStartMetres 40 (20..60)   HuntFadeEndMetres 10 (3..20)
+             HuntPhysicsShare 1.0 (0..1)
+Anti-gloat   AntiGloatSeconds 20 (10..60)   AntiGloatMetres 1000 (500..3000)
+             AntiGloatOffCars 5 (2..8)
+Pack         PackGapSeconds 0.9 (0.6..2.0)   PackRangeSeconds 20 (10..40)
+Tail         TailGapSeconds 3 (2..6)   TailMaxPct 6 (0..10)
+No-ram       NoRamZoneMetres 30 (15..50)   NoRamClosingKmh 8 (4..15)   NoRamLiftPct 4 (2..8)
+Director     DirectorBuildGap 0.6 (0.3..1.5)   DirectorAttackBoost 3 (0..6)
+             DirectorRelaxSeconds 15 (5..30)
+Dive         DiveRangeMetres 15 (6..20)   DiveRiskyMinWidths 0.6 (0.5..1.0)
+Lap lock     LapLockLaps 10 (5..15)   LapLockCount 3 (2..5)   LapLockRangeSeconds 1.5 (0.8..3)
+Feed         FeedRatePerLap 15 (0..30)   FeedMax 6 (2..10)   LeaderFeedMin 0.25 (0..0.6)
+             RhythmPaceBand 4 (2..8)
+Mistakes     RaceMasterChance 0.12 (0.03..0.25)   MistakeEcho 3 (0..4)
+Stewards     StewardPenalty 8 (4..15)   StewardVictimBoost 6 (0..10)
+Character    NemesisThreshold 3.0 (2..6)   PounceBoost 0.03 (0..0.05)   GrudgeCarry 0.6 (0..1)
+AI vs AI     FormWave 1.5 (0..3)   BattleBoost 2.5 (0..5)
+Tyres        TyreCostPerBoostPct 0.06 (0..0.12)   TyreGripExponent 1.0 (0.5..1.5)
+             PitLevelMin 50 (30..70)   PitLevelMax 70 (50..90)   StretchLevel 96 (80..110)
+             WearMatchSpread 0.15 (0..0.3)   PitLossSeconds 20 (your real stop loss)
+             WornPace 0.35 (0..0.6)
+PP           Window 15 (5..40)   WindowAbove 5 (0..20)   WindowMax 50 (20..100)
+
+Golden rule: if something feels unfair, find the system in the log that caused it
+(hunt / pack / dive / feed / tyres) and turn THAT one down, rather than lowering
+Difficulty for everything.
