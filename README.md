@@ -1,4 +1,4 @@
-GT3[Ai]Enhanced - KavalierKavir's
+GT3[Ai]Enhanced - I spent 70 hours hallucinating into an ai chat window, ranting into thin air about tyre wear, stupid drivers and curbs so high you can physically lick the sun. I am unshowered, unfed and unwatered and have been since I started this. I've had more fun doing this project than any other job I've ever had. Please be kind, lets work together to breathe new life into what has got to be the smoothest and most precise control set for a driving game ever made. It just doesn't miss honestly bruv. (Work in progress)
 ------------------------------------------------------------------------------------------
 For Gran Turismo 3 A-Spec on GT3-PC-ENHANCED 1.0.2b
 
