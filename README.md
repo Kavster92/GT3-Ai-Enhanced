@@ -1,5 +1,14 @@
 GT3[Ai]Enhanced - I spent 70 hours hallucinating into an ai chat window, ranting into thin air about tyre wear, stupid drivers and curbs so high you can physically lick the sun. I am unshowered, unfed and unwatered and have been since I started this. I've had more fun doing this project than any other job I've ever had. Please be kind, lets work together to breathe new life into what has got to be the smoothest and most precise control set for a driving game ever made. It just doesn't miss honestly bruv. (Work in progress)
 
+TLDR:
+New Ai model and curb drawing model for all cars all tracks. Has drivertars, nemesis and a dynamic strength control system for all cars on track, even if they are blue flaggers. The ai matches your pace, fights you for the lead, and can undercut you in the pits.
+
+Test case:
+3 x 40 lap races on Seattle circuit
+
+Summary:
+Holy shit it works.
+
 ------------------------------------------------------------------------------------------
 ==========================================================================================
 
