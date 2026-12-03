@@ -1,0 +1,10 @@
+LIBRARY ksuser.dll
+EXPORTS
+    KsCreateAllocator=KsCreateAllocator@12
+    KsCreateAllocator2=KsCreateAllocator2@12
+    KsCreateClock=KsCreateClock@12
+    KsCreateClock2=KsCreateClock2@12
+    KsCreatePin=KsCreatePin@16
+    KsCreatePin2=KsCreatePin2@16
+    KsCreateTopologyNode=KsCreateTopologyNode@16
+    KsCreateTopologyNode2=KsCreateTopologyNode2@16
